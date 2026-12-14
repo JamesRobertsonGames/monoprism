@@ -1,0 +1,1099 @@
+{
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before"
+        },
+        "direct": {
+          "title": "Direct",
+          "type": "boolean"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "environment",
+        "platform",
+        "before",
+        "after",
+        "direct",
+        "kinds"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "const": "observed_only",
+          "default": "observed_only",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "base": {
+          "title": "Base",
+          "type": "string"
+        },
+        "environments": {
+          "items": {
+            "$ref": "#/$defs/EnvironmentChange"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "manifest": {
+          "items": {
+            "$ref": "#/$defs/ManifestChange"
+          },
+          "title": "Manifest",
+          "type": "array"
+        },
+        "resolved": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Resolved",
+          "type": "array"
+        },
+        "summary": {
+          "$ref": "#/$defs/Summary"
+        },
+        "virtual_packages": {
+          "items": {
+            "$ref": "#/$defs/VirtualChange"
+          },
+          "title": "Virtual Packages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "base",
+        "manifest",
+        "resolved",
+        "environments",
+        "virtual_packages",
+        "summary",
+        "attribution"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Declaration": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint_only": {
+          "default": false,
+          "title": "Constraint Only",
+          "type": "boolean"
+        },
+        "ecosystem": {
+          "enum": [
+            "conda",
+            "pypi"
+          ],
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "spec": {
+          "title": "Spec",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ecosystem",
+        "feature",
+        "section",
+        "selector",
+        "spec",
+        "constraint_only"
+      ],
+      "title": "Declaration",
+      "type": "object"
+    },
+    "Divergence": {
+      "additionalProperties": false,
+      "properties": {
+        "compatibility": {
+          "const": "unknown",
+          "default": "unknown",
+          "title": "Compatibility",
+          "type": "string"
+        },
+        "dimensions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "ecosystem": {
+          "enum": [
+            "conda",
+            "pypi"
+          ],
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "environments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "records": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Records",
+          "type": "array"
+        },
+        "versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "array"
+        },
+        "within_platform": {
+          "title": "Within Platform",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "ecosystem",
+        "dimensions",
+        "versions",
+        "records",
+        "environments",
+        "platforms",
+        "within_platform",
+        "compatibility"
+      ],
+      "title": "Divergence",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "child": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Child"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "string"
+        },
+        "requirement": {
+          "title": "Requirement",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "virtual",
+            "unresolved",
+            "conditional",
+            "mismatch"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent",
+        "child",
+        "requirement",
+        "status"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "declared": {
+          "title": "Declared",
+          "type": "boolean"
+        },
+        "declared_platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Declared Platforms",
+          "type": "array"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "locked_platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locked Platforms",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "solve_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solve Group"
+        }
+      },
+      "required": [
+        "name",
+        "features",
+        "solve_group",
+        "platforms",
+        "channels",
+        "declared_platforms",
+        "locked_platforms",
+        "declared"
+      ],
+      "title": "Environment",
+      "type": "object"
+    },
+    "EnvironmentChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Environment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Environment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "before",
+        "after",
+        "kinds"
+      ],
+      "title": "EnvironmentChange",
+      "type": "object"
+    },
+    "ManifestChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Declaration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Declaration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "environments",
+        "platforms"
+      ],
+      "title": "ManifestChange",
+      "type": "object"
+    },
+    "Package": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "title": "Artifact",
+          "type": "string"
+        },
+        "build": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Build"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Channel"
+        },
+        "constrains": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Constrains",
+          "type": "array"
+        },
+        "ecosystem": {
+          "enum": [
+            "conda",
+            "pypi"
+          ],
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "native_requirements": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Native Requirements",
+          "type": "array"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "platform_specific": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform Specific"
+        },
+        "requires_python": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requires Python"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "subdir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Subdir"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "name",
+        "ecosystem",
+        "version",
+        "build",
+        "platform",
+        "subdir",
+        "channel",
+        "source",
+        "artifact",
+        "sha256",
+        "platform_specific",
+        "constrains",
+        "native_requirements",
+        "requires_python"
+      ],
+      "title": "Package",
+      "type": "object"
+    },
+    "Resolution": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "locked": {
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "records": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Records",
+          "type": "array"
+        },
+        "roots": {
+          "items": {
+            "$ref": "#/$defs/Root"
+          },
+          "title": "Roots",
+          "type": "array"
+        },
+        "subdir": {
+          "title": "Subdir",
+          "type": "string"
+        },
+        "virtual_packages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Virtual Packages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "environment",
+        "platform",
+        "subdir",
+        "virtual_packages",
+        "locked",
+        "records",
+        "roots",
+        "edges"
+      ],
+      "title": "Resolution",
+      "type": "object"
+    },
+    "Root": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint_only": {
+          "default": false,
+          "title": "Constraint Only",
+          "type": "boolean"
+        },
+        "ecosystem": {
+          "enum": [
+            "conda",
+            "pypi"
+          ],
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "record": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Record"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "spec": {
+          "title": "Spec",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "conditional",
+            "mismatch"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ecosystem",
+        "feature",
+        "section",
+        "selector",
+        "spec",
+        "constraint_only",
+        "record",
+        "status"
+      ],
+      "title": "Root",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "description": "Filters used to produce this snapshot, independent of any viewer filters.",
+      "properties": {
+        "environment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Environment"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform"
+        }
+      },
+      "required": [
+        "environment",
+        "platform"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "divergence": {
+          "items": {
+            "$ref": "#/$defs/Divergence"
+          },
+          "title": "Divergence",
+          "type": "array"
+        },
+        "environments": {
+          "items": {
+            "$ref": "#/$defs/Environment"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "lock_sha256": {
+          "title": "Lock Sha256",
+          "type": "string"
+        },
+        "lock_version": {
+          "title": "Lock Version",
+          "type": "integer"
+        },
+        "manifest": {
+          "title": "Manifest",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "packages": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Package"
+          },
+          "title": "Packages",
+          "type": "object"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "resolutions": {
+          "items": {
+            "$ref": "#/$defs/Resolution"
+          },
+          "title": "Resolutions",
+          "type": "array"
+        },
+        "selection": {
+          "$ref": "#/$defs/Selection"
+        }
+      },
+      "required": [
+        "name",
+        "selection",
+        "manifest",
+        "manifest_sha256",
+        "lock_sha256",
+        "lock_version",
+        "environments",
+        "platforms",
+        "packages",
+        "resolutions",
+        "divergence",
+        "limitations"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "Solver": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted_manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempted Manifest Sha256"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "feature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request"
+        },
+        "runtime_verified": {
+          "const": false,
+          "default": false,
+          "title": "Runtime Verified",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "not_run",
+          "enum": [
+            "not_run",
+            "solved",
+            "unsatisfiable",
+            "unavailable",
+            "network_error",
+            "timeout",
+            "unsupported",
+            "missing_pixi",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "status",
+        "version",
+        "request",
+        "feature",
+        "diagnostics",
+        "attempted_manifest_sha256",
+        "runtime_verified"
+      ],
+      "title": "Solver",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_environments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Environments",
+          "type": "array"
+        },
+        "affected_platforms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Platforms",
+          "type": "array"
+        },
+        "direct_changes": {
+          "title": "Direct Changes",
+          "type": "integer"
+        },
+        "resolved_changes": {
+          "title": "Resolved Changes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "direct_changes",
+        "resolved_changes",
+        "affected_environments",
+        "affected_platforms"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "VirtualChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "items": {
+            "type": "string"
+          },
+          "title": "After",
+          "type": "array"
+        },
+        "before": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Before",
+          "type": "array"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "environment",
+        "platform",
+        "before",
+        "after"
+      ],
+      "title": "VirtualChange",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "before": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Snapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "diff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Comparison"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "kind": {
+      "default": "inspect",
+      "enum": [
+        "inspect",
+        "diff",
+        "simulate"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/Snapshot"
+    },
+    "solver": {
+      "$ref": "#/$defs/Solver"
+    },
+    "tool_version": {
+      "default": "0.1.0",
+      "title": "Tool Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool_version",
+    "kind",
+    "snapshot",
+    "before",
+    "diff",
+    "solver",
+    "limitations"
+  ],
+  "title": "Report",
+  "type": "object"
+}

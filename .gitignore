@@ -1,0 +1,17 @@
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage*
+htmlcov/
+dist/
+node_modules/
+test-results/
+playwright-report/
+.pixi/
+.DS_Store
+src/monoprism/static/

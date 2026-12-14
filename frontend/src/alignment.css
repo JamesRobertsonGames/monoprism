@@ -1,0 +1,122 @@
+.align-trigger {
+  display: flex;
+  align-items: center;
+}
+.align-trigger svg,
+.alignment h3 svg {
+  color: var(--accent);
+}
+.alignment fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.alignment fieldset:disabled {
+  opacity: 0.72;
+}
+.alignment h3,
+.alignment label,
+.alignment .solve-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.alignment label,
+.alignment summary {
+  cursor: pointer;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.alignment input {
+  accent-color: var(--accent);
+}
+.alignment .strategy {
+  display: flex;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px;
+  margin: 10px 0;
+}
+.strategy button {
+  flex: 1;
+  font-size: 13px;
+  text-transform: capitalize;
+  padding: 8px 1px;
+  color: var(--muted);
+}
+.strategy button[aria-pressed='true'] {
+  background: #352b51;
+  color: #e0d7ff;
+  border-radius: 5px;
+}
+.align-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.align-list select {
+  width: 100%;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.alignment .solve-actions span,
+.alignment .quiet {
+  color: var(--muted);
+  font-size: 13px;
+}
+.alignment small,
+.alignment pre {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.alignment-row {
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+}
+.alignment-row summary span {
+  float: right;
+}
+.alignment-row small {
+  margin-bottom: 12px;
+}
+.alignment code {
+  display: block;
+  color: var(--cyan);
+  font-size: 13px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.attempts {
+  margin-top: 22px;
+  font-size: 13px;
+}
+.attempts summary {
+  color: var(--accent);
+}
+@media (max-width: 1050px) {
+  .align-trigger span {
+    display: none;
+  }
+  .header-actions .align-trigger {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 550px) {
+  .app-header:has(.align-trigger) .demo-tag {
+    display: none;
+  }
+  .app-header:has(.align-trigger) .workspace {
+    max-width: 25vw;
+  }
+  .strategy button {
+    font-size: 11px;
+  }
+}

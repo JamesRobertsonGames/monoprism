@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "monoprism"
+version = "0.1.0"
+description = "Inspect, compare and simulate Pixi workspace dependencies locally"
+requires-python = ">=3.12"
+license = "MIT"
+readme = "README.md"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+  "packaging>=25.0",
+  "py-rattler==0.30.0",
+  "pydantic>=2.12,<3",
+  "rich>=14",
+  "typer>=0.29.3,<1",
+  "tomlkit>=0.13,<1",
+]
+
+[project.scripts]
+monoprism = "monoprism.cli:main"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.140",
+  "mypy>=1.18",
+  "pytest>=9",
+  "pytest-cov>=7",
+  "ruff>=0.14",
+  "jsonschema>=4.25",
+]
+
+[tool.hatch.build]
+artifacts = ["src/monoprism/static/**"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monoprism"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/monoprism", "README.md", "LICENSE", "pyproject.toml", "uv.lock", ".python-version",
+  "tests", "examples/resonance", "scripts", "docs",
+  "frontend/src", "frontend/public", "frontend/scripts", "frontend/e2e", "frontend/measure",
+  "frontend/*.ts", "frontend/*.json", "frontend/index.html", "frontend/.prettierrc",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = ["network: uses public conda-forge metadata and a real Pixi binary"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/monoprism"]

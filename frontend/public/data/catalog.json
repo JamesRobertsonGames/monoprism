@@ -1,0 +1,74 @@
+{
+  "mode": "demo",
+  "generated_at": "2026-12-13T20:57:52+00:00",
+  "host": "Linux x86_64",
+  "solver_version": "0.86.0",
+  "lock_version": 7,
+  "recordings": [
+    {
+      "id": "baseline",
+      "title": "Workspace lock",
+      "file": "baseline.json.gz",
+      "sha256": "ebfaf67aae7096eb0fa636759d4f2dd58d883a5fe60ec72b595d89ba89b194a8",
+      "manifest_sha256": "a0216c90e611ef4f9e87f333e305b6fd468feae4ad3951e4860ecc74738411b9",
+      "attempted_manifest_sha256": null,
+      "lock_sha256": "c6de4c23872aff4db14d01cc13b253653a9a2af6ba4b2109fa7fdfc2eea8b37e",
+      "status": "not_run",
+      "feature": null,
+      "request": null,
+      "changes": 0
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy 2.2",
+      "file": "numpy.json.gz",
+      "sha256": "910ae86625f1121b9b2c500e407c81117c6f4dd27417e819dbc51c1d978d0a0e",
+      "manifest_sha256": "610617852d6cdcb00bffb1fcd50ea99ea017d4cad1485c2b5b1f3603eb16783b",
+      "attempted_manifest_sha256": "610617852d6cdcb00bffb1fcd50ea99ea017d4cad1485c2b5b1f3603eb16783b",
+      "lock_sha256": "574d24cc28d2864694ae2c9bd78fadb3eb58547f4322599b3a3e6796bc4b9cc3",
+      "status": "solved",
+      "feature": "analysis",
+      "request": "numpy=2.2",
+      "changes": 8
+    },
+    {
+      "id": "legacy",
+      "title": "NumPy 2 on legacy",
+      "file": "legacy.json.gz",
+      "sha256": "7e89a52c3fc85acbcbd4d986070478d43d9f983f0917523f90de5f4e6084405e",
+      "manifest_sha256": "a0216c90e611ef4f9e87f333e305b6fd468feae4ad3951e4860ecc74738411b9",
+      "attempted_manifest_sha256": "b583e0485df2cdb76d6413f603ef8e5c9b25e0332a1299a0618be1695d7c841c",
+      "lock_sha256": "c6de4c23872aff4db14d01cc13b253653a9a2af6ba4b2109fa7fdfc2eea8b37e",
+      "status": "unsatisfiable",
+      "feature": "legacy",
+      "request": "numpy>=2",
+      "changes": 0
+    },
+    {
+      "id": "python",
+      "title": "Python 3.13",
+      "file": "python.json.gz",
+      "sha256": "20c71e617abc687ffbc3b01f240629a813ce1101c91cfa0f71a2e772bd07b1e2",
+      "manifest_sha256": "d50019ea5c2b5d043c4c0e0577443d1d2b258a8877fac51ac2d0693ffb11fabd",
+      "attempted_manifest_sha256": "d50019ea5c2b5d043c4c0e0577443d1d2b258a8877fac51ac2d0693ffb11fabd",
+      "lock_sha256": "85a2c32c84a345fa710e3e5001e3073aeb758afcaf303df20748f068b880fd55",
+      "status": "solved",
+      "feature": "serving",
+      "request": "python=3.13",
+      "changes": 81
+    },
+    {
+      "id": "ffmpeg",
+      "title": "FFmpeg 7.1",
+      "file": "ffmpeg.json.gz",
+      "sha256": "4040bdd7ce5d417d79ef34144acf952ba57eebe186212f3a78dd69088142d0a3",
+      "manifest_sha256": "389897b95a828e31133ddcbda32cdaeb0ee4cdb3a6ba35e98faf873557414e68",
+      "attempted_manifest_sha256": "389897b95a828e31133ddcbda32cdaeb0ee4cdb3a6ba35e98faf873557414e68",
+      "lock_sha256": "4525c0cf476ed7bee969c3db0241a791d47a84f9e353c3c3df289fb760ce29ab",
+      "status": "solved",
+      "feature": "media",
+      "request": "ffmpeg=7.1",
+      "changes": 254
+    }
+  ]
+}
