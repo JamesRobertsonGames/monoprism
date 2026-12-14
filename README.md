@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **For demo use only.** Monoprism is a personal demonstration project. Please use the bundled Resonance workspace to explore it. Production use and ongoing support are outside the scope of this project.
+
 # <img src="frontend/public/prism.svg" width="40" alt=""> Monoprism
 
 **See what changes before you ship.** Monoprism maps dependencies across [Pixi](https://pixi.sh/) environments, compares lockfiles against Git, and uses Pixi’s resolver to test upgrades in a temporary workspace.
